@@ -1,7 +1,7 @@
 import { DataGrid, type Column, type Row } from 'react-open-source-grid';
 import { DbContext } from '@renderer/providers/DbProvider';
 import { useContext } from 'react';
-import { Link, useParams } from "react-router";
+import { Link, useParams } from 'react-router';
 import {
     GridWrapper,
     baseColumn,
@@ -31,20 +31,16 @@ function FilesGrid(): React.JSX.Element {
             field: 'swaps',
             headerName: 'Swaps',
             ...countColumn,
-            renderCell: (row: Row) => (
-                row.swaps > 0
-                ? <Link to={`/swaps/${row.id}`}>{row.swaps}</Link>
-                : <></>
-            ),
+            renderCell: (row: Row) =>
+                row.swaps > 0 ? <Link to={`/swaps/${row.id}`}>{row.swaps}</Link> : <></>,
         },
         { field: 'tags', headerName: 'Tags', ...tagsColumn(dbContext) },
     ];
 
     const allFiles = Object.values(dbContext.files.raw);
-    const filesFiltered =
-        !!folderIdParsed 
-            ? allFiles.filter((file) => file.folder === folderIdParsed)
-            : allFiles;
+    const filesFiltered = folderIdParsed
+        ? allFiles.filter((file) => file.folder === folderIdParsed)
+        : allFiles;
 
     const rows = filesFiltered as Row[];
 

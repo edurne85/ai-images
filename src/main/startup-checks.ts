@@ -113,3 +113,4 @@ function autoDeleteDuplicates(config: Config): void {
 }
 
 export { startDbLinks, matchFolders, autoDeleteDuplicates };
+export { autoDumpSources } from './filesystem/dump';

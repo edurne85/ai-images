@@ -2,6 +2,7 @@ import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
 import { type PathMapper, pathMappers } from './filesystem';
 import { Environment, getRunningEnvironment, pickMapper, type Environments } from './Environment';
+import { DumpSource, DumpMode } from './config.dumps';
 
 type RawConfig = Environments & {
     debug?: boolean;
@@ -10,9 +11,11 @@ type RawConfig = Environments & {
     autoInsertFolders?: boolean;
     autoInsertSources?: boolean;
     autoDeleteSources?: boolean;
+    autoDump?: boolean;
     sourcesPathPrefix: string;
     dbPath: string;
     dffPath?: Nullable<string>;
+    dumpSources?: DumpSource[];
 };
 
 type CleanRawConfig = Environments & Required<Omit<RawConfig, keyof Environments>>;
@@ -39,9 +42,11 @@ async function initializeConfig(rawConfig: RawConfig): Promise<Config> {
     const dffPathMapper = pathMappers[pickMapper(runningEnvironment, Environment.win)];
     const dffPath = rawConfig.dffPath ?? null;
     const dffMappedPath = dffPath ? dffPathMapper(dffPath) : null;
+    const dumpSources = rawConfig.dumpSources ?? [];
     const autoInsertFolders = rawConfig.autoInsertFolders ?? false;
     const autoInsertSources = rawConfig.autoInsertSources ?? false;
     const autoDeleteSources = rawConfig.autoDeleteSources ?? false;
+    const autoDump = rawConfig.autoDump ?? dumpSources.length > 0;
     // Establish DB connection:
     let db: Awaited<ReturnType<typeof open>> | null = null;
     const dbFile = dbPathMapper(rawConfig.dbPath);
@@ -72,7 +77,9 @@ async function initializeConfig(rawConfig: RawConfig): Promise<Config> {
         autoInsertFolders,
         autoInsertSources,
         autoDeleteSources,
+        autoDump,
         dffPath,
+        dumpSources,
         // Additional / computed values:
         sourcesEnvironment,
         dbEnvironment,
@@ -84,5 +91,11 @@ async function initializeConfig(rawConfig: RawConfig): Promise<Config> {
     };
 }
 
-export type { RawConfig, Config, ConfigWithDb };
-export { initializeConfig };
+export {
+    initializeConfig,
+    type RawConfig,
+    type Config,
+    type ConfigWithDb,
+    type DumpSource,
+    DumpMode,
+};

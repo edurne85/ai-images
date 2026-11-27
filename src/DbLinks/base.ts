@@ -92,15 +92,16 @@ abstract class DbTableLinkBase<T extends RecordBase, Row, K extends Key = Key> {
     }
 
     protected set data(newData: Record<K, T>) {
+        // TODO: Rewrite / rethink
         const dataCopy = { ...this.#data };
-        for (const key in Object.keys(dataCopy)) {
+        for (const key of Object.keys(dataCopy)) {
             if (Object.hasOwnProperty.apply(this.#data, [key])) {
                 dataCopy[key].action = 'update';
             } else {
                 dataCopy[key].action = 'insert';
             }
         }
-        for (const key in Object.keys(this.#data)) {
+        for (const key of Object.keys(this.#data)) {
             if (!Object.hasOwnProperty.apply(dataCopy, [key])) {
                 newData[key].action = 'delete';
             }

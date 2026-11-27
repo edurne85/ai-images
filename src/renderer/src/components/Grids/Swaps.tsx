@@ -24,14 +24,13 @@ function SwapsGrid(): React.JSX.Element {
             : []),
         { field: 'date', headerName: 'Date', ...baseColumn },
         { field: 'fail', headerName: 'Fail', ...boolColumn },
-        { field: 'Output', headerName: 'Output file name', ...baseColumn, width: 300 },
+        { field: 'output', headerName: 'Output file name', ...baseColumn, width: 300 },
     ];
 
     const allSwaps = Object.values(dbContext.swaps.raw);
-    const swapsFiltered =
-        !!sourceIdParsed
-            ? allSwaps.filter((swap) => swap.source === sourceIdParsed)
-            : allSwaps;
+    const swapsFiltered = sourceIdParsed
+        ? allSwaps.filter((swap) => swap.source === sourceIdParsed)
+        : allSwaps;
 
     const rows = swapsFiltered as Row[];
 

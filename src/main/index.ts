@@ -5,7 +5,12 @@ import icon from '../../resources/icon.png?asset';
 import { type Config, type ConfigWithDb, initializeConfig } from './config.defs';
 import { rawConfig } from './config';
 import { registerApiHandlers } from './api';
-import { startDbLinks, matchFolders, autoDeleteDuplicates } from './startup-checks';
+import {
+    startDbLinks,
+    matchFolders,
+    autoDeleteDuplicates,
+    autoDumpSources,
+} from './startup-checks';
 
 let config: Config | null = null;
 
@@ -65,6 +70,7 @@ app.whenReady().then(async () => {
             if (config.debug) {
                 console.debug('Processed config', config);
             }
+            autoDumpSources(config);
             const dbLinks = await startDbLinks(config);
             registerApiHandlers({ config });
             autoDeleteDuplicates(config);

@@ -25,11 +25,8 @@ function FoldersGrid(): React.JSX.Element {
             field: 'filesCount',
             headerName: 'Files',
             ...countColumn,
-            renderCell: (row: Row) => (
-                row.filesCount > 0
-                ? <Link to={`/files/${row.id}`}>{row.filesCount}</Link>
-                : <></>
-            ),
+            renderCell: (row: Row) =>
+                row.filesCount > 0 ? <Link to={`/files/${row.id}`}>{row.filesCount}</Link> : <></>,
         },
     ];
 
