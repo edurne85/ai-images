@@ -68,6 +68,10 @@ const api: Api = {
         getSourcePath(sourceId: number): string {
             return ipcRenderer.sendSync('fs:get:sourcePath', sourceId);
         },
+
+        getSourceMetadata(sourceId: number): object {
+            return ipcRenderer.sendSync('fs:get:sourceMetadata', sourceId);
+        },
     },
 };
 

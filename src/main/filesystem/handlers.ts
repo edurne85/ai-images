@@ -3,6 +3,7 @@ import { type DffEntry, runDffParsed, deleteDuplicates } from './dff';
 import { computeSourcePath } from './computePath';
 import { getAllSources, getSourcesInGroup } from './FolderInfo';
 import { ApiHandlersArgs } from '../api/Args';
+import { getMetadata } from './metadata';
 
 let parsedDffEntries: DffEntry[] = [];
 
@@ -31,7 +32,17 @@ function registerFileSystemApiHandlers({ config, dataLink }: ApiHandlersArgs): v
         ipcMain.on(
             'fs:get:sourcePath',
             async (event: IpcMainEvent, sourceId: number): Promise<void> => {
-                event.returnValue = computeSourcePath(config, dataLink!.files.getEntry(sourceId)!);
+                event.returnValue = await computeSourcePath(
+                    config,
+                    dataLink!.files.getEntry(sourceId)!
+                );
+            }
+        );
+        ipcMain.on(
+            'fs:get:sourceMetadata',
+            async (event: IpcMainEvent, sourceId: number): Promise<void> => {
+                const path = await computeSourcePath(config, dataLink!.files.getEntry(sourceId)!);
+                event.returnValue = getMetadata(path);
             }
         );
     } else {

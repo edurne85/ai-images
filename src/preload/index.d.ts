@@ -19,6 +19,7 @@ type Api = {
         getSourcesInGroup(group: string): string[];
         getAllSources(): Record<string, string[]>;
         getSourcePath(sourceId: number): string;
+        getSourceMetadata(sourceId: number): object;
     };
 };
 
