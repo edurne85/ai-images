@@ -18,6 +18,7 @@ type Api = {
         deleteDuplicates(): number;
         getSourcesInGroup(group: string): string[];
         getAllSources(): Record<string, string[]>;
+        getSourcePath(sourceId: number): string;
     };
 };
 

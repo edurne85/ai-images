@@ -89,11 +89,11 @@ app.whenReady().then(async () => {
                 console.debug('Processed config', config);
             }
             autoDumpSources(config);
-            const dbLinks = await startDbLinks(config);
-            registerApiHandlers({ config });
+            const dataLink = await startDbLinks(config);
+            registerApiHandlers({ config, dataLink });
             autoDeleteDuplicates(config);
-            if (config.db && dbLinks) {
-                await matchFolders(config as ConfigWithDb, dbLinks);
+            if (config.db && dataLink) {
+                await matchFolders(config as ConfigWithDb, dataLink);
             }
         } catch (error) {
             console.error('Failed to initialize config', error);

@@ -64,6 +64,10 @@ const api: Api = {
         getAllSources(): Record<string, string[]> {
             return ipcRenderer.sendSync('fs:get:sources');
         },
+
+        getSourcePath(sourceId: number): string {
+            return ipcRenderer.sendSync('fs:get:sourcePath', sourceId);
+        },
     },
 };
 
