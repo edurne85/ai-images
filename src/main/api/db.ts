@@ -1,5 +1,5 @@
 import { ipcMain, type IpcMainEvent } from 'electron';
-import { DbLinks } from '../../DbLinks';
+import { type ApiHandlersArgs } from './Args';
 import {
     serializeObjects,
     type AppsData,
@@ -9,7 +9,11 @@ import {
     type TagsData,
 } from '../../schema';
 
-function registerDbApiHandlers(dataLink: DbLinks): void {
+function registerDbApiHandlers({ dataLink }: ApiHandlersArgs): void {
+    if (dataLink === null) {
+        console.warn('No dataLink provided to registerDbApiHandlers. Skipping registration.');
+        return;
+    }
     ipcMain.on('db:get:apps', async (event: IpcMainEvent): Promise<void> => {
         event.returnValue = serializeObjects(dataLink.apps.data);
     });

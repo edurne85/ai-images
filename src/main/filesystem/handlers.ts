@@ -1,11 +1,11 @@
 import { ipcMain, type IpcMainInvokeEvent } from 'electron';
 import { type DffEntry, runDffParsed, deleteDuplicates } from './dff';
-import { type Config } from '../config.defs';
 import { getAllSources, getSourcesInGroup } from './FolderInfo';
+import { ApiHandlersArgs } from '../api/Args';
 
 let parsedDffEntries: DffEntry[] = [];
 
-function registerFileSystemApiHandlers(config: Config): void {
+function registerFileSystemApiHandlers({ config }: ApiHandlersArgs): void {
     ipcMain.on('fs:get:dffEntries', async (): Promise<DffEntry[]> => {
         parsedDffEntries = runDffParsed(config);
         return parsedDffEntries;

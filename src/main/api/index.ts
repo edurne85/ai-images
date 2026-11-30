@@ -1,17 +1,10 @@
-import { DbLinks } from '../../DbLinks';
 import { registerDbApiHandlers } from './db';
 import { registerFileSystemApiHandlers } from '../filesystem';
-import { Config } from '../config.defs';
+import { ApiHandlersArgs } from './Args';
 
-type ApiHandlersArgs = {
-    config: Config;
-};
-
-function registerApiHandlers({ config }: ApiHandlersArgs): void {
-    if (config.db) {
-        registerDbApiHandlers(new DbLinks(config.db));
-    }
-    registerFileSystemApiHandlers(config);
+function registerApiHandlers(args: ApiHandlersArgs): void {
+    registerDbApiHandlers(args);
+    registerFileSystemApiHandlers(args);
 }
 
 export { registerApiHandlers };
