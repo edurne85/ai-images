@@ -1,5 +1,6 @@
-import { app, shell, BrowserWindow, ipcMain } from 'electron';
+import { app, shell, BrowserWindow, ipcMain, protocol, net } from 'electron';
 import { join } from 'path';
+import { pathToFileURL } from 'node:url';
 import { electronApp, optimizer, is } from '@electron-toolkit/utils';
 import icon from '../../resources/icon.png?asset';
 import { type Config, type ConfigWithDb, initializeConfig } from './config.defs';
@@ -46,12 +47,29 @@ function createWindow(): void {
     }
 }
 
+protocol.registerSchemesAsPrivileged([
+    {
+        scheme: 'local',
+        privileges: {
+            secure: true,
+            supportFetchAPI: true,
+            bypassCSP: true,
+            stream: true, // Required for audio/video seeking
+        },
+    },
+]);
+
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(async () => {
     // Set app user model id for windows
     electronApp.setAppUserModelId('com.electron');
+    protocol.handle('local', (request) => {
+        // Strip 'local://' and decode URI characters (like spaces)
+        const filePath = decodeURIComponent(request.url.slice('local://'.length));
+        return net.fetch(pathToFileURL(filePath).toString());
+    });
 
     // Default open or close DevTools by F12 in development
     // and ignore CommandOrControl + R in production.
