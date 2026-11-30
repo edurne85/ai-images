@@ -1,4 +1,5 @@
 import { DataGrid, type Column, type Row } from 'react-open-source-grid';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import { DbContext } from '@renderer/providers/DbProvider';
 import { useContext } from 'react';
 import { Link, useParams } from 'react-router';
@@ -15,6 +16,17 @@ import {
 import { type SwapsRawBuilder } from 'src/schema';
 import { tagsColumn } from './helpers/columnDefs';
 
+function viewIconFormatter(raw: Row): React.JSX.Element {
+    if (!Object.hasOwn(raw, 'id')) {
+        return <></>;
+    }
+    return (
+        <Link to={`/file/${raw.id}`}>
+            <VisibilityIcon />
+        </Link>
+    );
+}
+
 function FilesGrid(): React.JSX.Element {
     const dbContext = useContext(DbContext);
     const { folderId } = useParams();
@@ -27,6 +39,14 @@ function FilesGrid(): React.JSX.Element {
             : []),
         { field: 'name', headerName: 'File name', ...baseColumn, width: 300 },
         { field: 'notes', headerName: 'Notes', ...baseColumn, width: 300 },
+        {
+            field: 'view',
+            headerName: 'View',
+            ...baseColumn,
+            filterable: false,
+            width: 70,
+            renderCell: viewIconFormatter,
+        },
         {
             field: 'swaps',
             headerName: 'Swaps',

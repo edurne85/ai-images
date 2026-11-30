@@ -1,5 +1,6 @@
 import { RouteObject } from 'react-router-dom';
 import { FilesGrid } from '../components/Grids';
+import { SourcePic } from '@renderer/components/Pics';
 
 function filesRoutes(): RouteObject[] {
     return [
@@ -7,10 +8,10 @@ function filesRoutes(): RouteObject[] {
             path: '/files/:folderId?',
             element: <FilesGrid />,
         },
-        /*{
+        {
             path: '/file/:fileId',
-            Component: FileView,
-        },*/
+            element: <SourcePic />,
+        },
     ];
 }
 
