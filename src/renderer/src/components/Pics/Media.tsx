@@ -9,7 +9,9 @@ type MediaProps = {
 
 function Media({ src, alt }: MediaProps): React.JSX.Element {
     return isVideo(src) ? (
-        <video className="pic" controls autoPlay muted><source src={src} /></video>
+        <video className="pic" controls autoPlay muted loop>
+            <source src={src} />
+        </video>
     ) : (
         <img className="pic" src={src} alt={alt} />
     );

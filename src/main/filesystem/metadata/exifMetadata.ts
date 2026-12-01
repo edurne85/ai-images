@@ -17,4 +17,4 @@ async function getExifMetadata(path: string): Promise<ExifMetadata | undefined> 
     }
 }
 
-export { type ExifMetadata as JpgMetadata, getExifMetadata };
+export { getExifMetadata };

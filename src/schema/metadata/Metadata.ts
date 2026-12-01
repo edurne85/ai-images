@@ -1,5 +1,6 @@
 import { type MediaType } from './MediaType';
 import { type Exif } from 'exif-reader';
+import type ffprobe from 'ffprobe';
 
 type MetadataBase = {
     width: number;
@@ -20,6 +21,14 @@ type PngMetadata = MetadataBase & {
     texts: Record<string, string>;
 };
 
-type AnyMediaMetadata = MetadataBase | ExifMetadata | PngMetadata;
+type MpegMetadata = MetadataBase & Partial<Awaited<ReturnType<typeof ffprobe>>>;
 
-export { type MetadataBase, type ExifMetadata, type PngMetadata, type AnyMediaMetadata };
+type AnyMediaMetadata = MetadataBase | ExifMetadata | PngMetadata | MpegMetadata;
+
+export {
+    type MetadataBase,
+    type ExifMetadata,
+    type PngMetadata,
+    type MpegMetadata,
+    type AnyMediaMetadata,
+};

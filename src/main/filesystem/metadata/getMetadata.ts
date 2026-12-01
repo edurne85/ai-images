@@ -1,12 +1,13 @@
-import { getBaseMetadata, MetadataProvider } from './base';
+import { MetadataProvider } from './base';
 import { getExifMetadata } from './exifMetadata';
 import { getMediaType, MediaType, type AnyMediaMetadata } from '../../../schema/metadata';
 import { getPngMetadata } from './pngMetadata';
+import { getMpegMetadata } from './mpegMetadata';
 
 const providers: { [mediaType in MediaType]: MetadataProvider<AnyMediaMetadata> } = {
     [MediaType.jpg]: getExifMetadata,
     [MediaType.png]: getPngMetadata,
-    [MediaType.mp4]: getBaseMetadata,
+    [MediaType.mp4]: getMpegMetadata,
 };
 
 async function getMetadata(path: string): Promise<AnyMediaMetadata | undefined> {
