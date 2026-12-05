@@ -3,6 +3,7 @@ import { ScanError } from './types';
 /**
  * Non-exclusive theme categories. Values are the instructions handed to the model.
  * Keys are used verbatim as JSON keys in score objects.
+ * ToDo: replace with data from the `tags` table in the DB. Requires adding `description` and `evidence` columns.
  */
 const categories = {
     cold: `
