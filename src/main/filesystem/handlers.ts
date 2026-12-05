@@ -42,7 +42,7 @@ function registerFileSystemApiHandlers({ config, dataLink }: ApiHandlersArgs): v
             'fs:get:sourceMetadata',
             async (event: IpcMainEvent, sourceId: number): Promise<void> => {
                 const path = await computeSourcePath(config, dataLink!.files.getEntry(sourceId)!);
-                event.returnValue = getMetadata(path);
+                event.returnValue = await getMetadata(path, config.debug);
             }
         );
     } else {

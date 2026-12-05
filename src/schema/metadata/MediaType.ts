@@ -4,6 +4,8 @@ enum MediaType {
     mp4 = 'mp4',
 }
 
+const videoMediaTypes: Set<MediaType> = new Set([MediaType.mp4]);
+
 function getMediaType(path: string): MediaType | undefined {
     if (path.endsWith('.png')) {
         return MediaType.png;
@@ -16,4 +18,9 @@ function getMediaType(path: string): MediaType | undefined {
     }
 }
 
-export { MediaType, getMediaType };
+function isVideo(path: string): boolean {
+    const mediaType = getMediaType(path);
+    return mediaType ? videoMediaTypes.has(mediaType) : false;
+}
+
+export { MediaType, videoMediaTypes, getMediaType, isVideo };

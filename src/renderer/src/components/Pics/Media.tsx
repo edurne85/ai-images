@@ -1,6 +1,4 @@
-function isVideo(path: string): boolean {
-    return /\.mp4$/.test(path);
-}
+import { isVideo } from '../../../../schema/metadata';
 
 type MediaProps = {
     src: string;

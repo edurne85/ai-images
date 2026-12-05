@@ -10,13 +10,16 @@ const providers: { [mediaType in MediaType]: MetadataProvider<AnyMediaMetadata> 
     [MediaType.mp4]: getMpegMetadata,
 };
 
-async function getMetadata(path: string): Promise<AnyMediaMetadata | undefined> {
+async function getMetadata(
+    path: string,
+    debug: boolean = false
+): Promise<AnyMediaMetadata | undefined> {
     const type = getMediaType(path);
     if (!type) {
         return undefined;
     }
     const provider = providers[type];
-    return provider(path);
+    return provider(path, debug);
 }
 
 export { getMetadata };

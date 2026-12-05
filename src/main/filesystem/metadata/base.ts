@@ -1,6 +1,8 @@
 import fs from 'fs';
 import { imageSizeFromFile } from 'image-size/fromFile';
-import { getMediaType, type MetadataBase } from '../../../schema/metadata';
+import { getMediaType, isVideo, type MetadataBase } from '../../../schema/metadata';
+
+const defaultSize = { width: 0, height: 0 };
 
 async function getBaseMetadata(path: string): Promise<MetadataBase | undefined> {
     const type = getMediaType(path);
@@ -8,7 +10,8 @@ async function getBaseMetadata(path: string): Promise<MetadataBase | undefined> 
         return undefined;
     }
     try {
-        const { width, height } = await imageSizeFromFile(path);
+        // TODO: Improve handling of video metadata
+        const { width, height } = isVideo(path) ? defaultSize : await imageSizeFromFile(path);
         const { size } = fs.statSync(path);
         return {
             width,
@@ -22,6 +25,9 @@ async function getBaseMetadata(path: string): Promise<MetadataBase | undefined> 
     }
 }
 
-type MetadataProvider<T extends MetadataBase> = (path: string) => Promise<T | undefined>;
+type MetadataProvider<T extends MetadataBase> = (
+    path: string,
+    debug?: boolean
+) => Promise<T | undefined>;
 
 export { type MetadataProvider, getBaseMetadata };

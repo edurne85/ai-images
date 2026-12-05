@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer } from 'electron';
 import { electronAPI } from '@electron-toolkit/preload';
 import { type Api } from './index.d';
 import * as $schema from '../schema';
+import { type AnyMediaMetadata } from '../schema/metadata';
 
 // Custom APIs for renderer
 const api: Api = {
@@ -69,7 +70,7 @@ const api: Api = {
             return ipcRenderer.sendSync('fs:get:sourcePath', sourceId);
         },
 
-        getSourceMetadata(sourceId: number): object {
+        getSourceMetadata(sourceId: number): AnyMediaMetadata {
             return ipcRenderer.sendSync('fs:get:sourceMetadata', sourceId);
         },
     },

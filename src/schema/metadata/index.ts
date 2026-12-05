@@ -1,4 +1,4 @@
-export { MediaType, getMediaType } from './MediaType';
+export { MediaType, videoMediaTypes, getMediaType, isVideo } from './MediaType';
 export {
     type MetadataBase,
     type ExifMetadata,

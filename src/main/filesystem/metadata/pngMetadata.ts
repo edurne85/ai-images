@@ -4,7 +4,10 @@ import pngText from 'png-chunk-text';
 import { getBaseMetadata } from './base';
 import { MediaType, type PngMetadata } from '../../../schema/metadata';
 
-async function getPngMetadata(path: string): Promise<PngMetadata | undefined> {
+async function getPngMetadata(
+    path: string,
+    debug: boolean = false
+): Promise<PngMetadata | undefined> {
     const base = await getBaseMetadata(path);
     if (base?.type !== MediaType.png) {
         return undefined;
@@ -22,7 +25,9 @@ async function getPngMetadata(path: string): Promise<PngMetadata | undefined> {
             );
         return { ...base, texts };
     } catch (err) {
-        console.error(`Error reading PNG metadata: ${err}`);
+        if (debug) {
+            console.error(`Error reading PNG metadata: ${err}`);
+        }
         return { ...base, texts: {} };
     }
 }

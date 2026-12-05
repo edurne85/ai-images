@@ -1,6 +1,8 @@
 import React from 'react';
 import styled from 'styled-components';
 import { Media } from './Media';
+import { AnyMediaMetadata } from 'src/schema/metadata';
+import { fileSizeMixed, imageSizeMixed } from '@renderer/helpers';
 
 type PicViewerContainerProps = {
     $hasChildren?: boolean;
@@ -59,14 +61,14 @@ type BasePicViewerProps = {
     children?: React.ReactNode | undefined;
     childrenBlockHeight?: number;
     src: string;
+    meta: AnyMediaMetadata;
     alt?: string;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    meta?: any;
 };
 
 function BasePicViewer({
     children,
     src,
+    meta,
     alt,
     childrenBlockHeight = defaultChildrenBlockHeight,
 }: BasePicViewerProps): React.JSX.Element {
@@ -74,12 +76,15 @@ function BasePicViewer({
         <PicViewerContainer $hasChildren={!!children} $childrenBlockHeight={childrenBlockHeight}>
             <div className="mainRow">
                 <Media src={src} alt={alt ?? src} />
-                <div className="metaData">
-                    <p>File size:</p>
-                    <p>File type:</p>
-                    <p>Dimensions:</p>
-                    <p>Frames & rate</p>
-                </div>
+                <dl className="metaData">
+                    <dt>File size</dt>
+                    <dd>{fileSizeMixed(meta.size)}</dd>
+                    <dt>File type</dt>
+                    <dd>{meta.type}</dd>
+                    <dt>Dimensions</dt>
+                    <dd>{imageSizeMixed(meta)}</dd>
+                    {/* TODO: optional fields */}
+                </dl>
             </div>
             <div className="childrenRow">{children}</div>
         </PicViewerContainer>

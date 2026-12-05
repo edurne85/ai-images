@@ -1,5 +1,6 @@
 import { ElectronAPI } from '@electron-toolkit/preload';
 import * as $schema from '../schema';
+import { type AnyMediaMetadata } from '../schema/metadata';
 
 type Api = {
     db: {
@@ -19,7 +20,7 @@ type Api = {
         getSourcesInGroup(group: string): string[];
         getAllSources(): Record<string, string[]>;
         getSourcePath(sourceId: number): string;
-        getSourceMetadata(sourceId: number): object;
+        getSourceMetadata(sourceId: number): AnyMediaMetadata;
     };
 };
 
