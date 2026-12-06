@@ -34,7 +34,7 @@ type FilledOptions = Required<Omit<ClassifyOptions, 'signal'>>;
 
 const defaultOptions: FilledOptions = {
     baseUrl: env('OLLAMA_URL') || 'http://localhost:11434',
-    model: env('SCAN_MODEL') || 'qwen3.5:9b',
+    model: env('SCAN_MODEL') || 'qwen3-vl:8b',
     categories: categoryExamples,
     timeoutMs: 120_000, // 2 minutes
     retries: 2,
