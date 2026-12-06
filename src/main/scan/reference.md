@@ -20,16 +20,23 @@ const scores = await classifyImage('C:\\Users\\you\\Pictures\\snow.jpg');
 // → { 'Cold': 0.95, 'Winter vibe': 0.42, 'Holiday': 0.05 }
 
 // Your own category set — pass a map, or an array if you need per-category control
-const custom = await classifyImage('photo.png', { Beach: 'sand, sea, sun...' }, {
-  model: 'qwen2.5vl',
-  resizeLongEdge: 1024,
-});
+const custom = await classifyImage(
+    'photo.png',
+    [ Beach: {
+        description: 'sand, sea, sun...',
+        evidence: 'sand, sea, sun...',
+    }],
+    {
+        model: 'qwen2.5vl',
+        resizeLongEdge: 1024,
+    }
+);
 
 try {
-  const s = await classifyImage(file);
+    const s = await classifyImage(file);
 } catch (err) {
-  if (err instanceof ScanError && err.code === 'model_not_found') {
-    // ...
-  }
+    if (err instanceof ScanError && err.code === 'model_not_found') {
+        // ...
+    }
 }
 ```

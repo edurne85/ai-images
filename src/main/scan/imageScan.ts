@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { type CategoryInput, normaliseCategories } from './categories';
+import { type CategoryDefinition, normaliseCategories } from './categories';
 import { type ClassifyOptions, type ClassifyResult, fillOptions, ScanError } from './types';
 import { buildSchema, buildUserPrompt, SYSTEM_PROMPT } from './prompt';
 import { encodeImage } from './encodeImage';
@@ -24,7 +24,7 @@ let schemaSupported: boolean | null = null;
  */
 async function classifyImage(
     imagePath: string,
-    categories?: CategoryInput,
+    categories?: CategoryDefinition[],
     options: ClassifyOptions = {}
 ): Promise<ClassifyResult> {
     const onDebug = options.onDebug ?? (() => undefined);

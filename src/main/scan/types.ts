@@ -1,4 +1,4 @@
-import { DEFAULT_CATEGORIES, type CategoryInput, type CategoryScores } from './categories';
+import { categoryExamples, type CategoryDefinition, type CategoryScores } from './categories';
 import { env } from './helpers';
 
 interface ClassifyOptions {
@@ -7,7 +7,7 @@ interface ClassifyOptions {
     /** Model name. Default: SCAN_MODEL env or 'qwen2.5vl' */
     model?: string;
     /** Categories to evaluate. Default: DEFAULT_CATEGORIES */
-    categories?: CategoryInput;
+    categories?: CategoryDefinition[];
     /** Hard timeout per request, ms. Default: 120_000 */
     timeoutMs?: number;
     /** Retries on transient failures (429/5xx/network). Default: 2 */
@@ -34,8 +34,8 @@ type FilledOptions = Required<Omit<ClassifyOptions, 'signal'>>;
 
 const defaultOptions: FilledOptions = {
     baseUrl: env('OLLAMA_URL') || 'http://localhost:11434',
-    model: env('SCAN_MODEL') || 'qwen2.5vl',
-    categories: DEFAULT_CATEGORIES,
+    model: env('SCAN_MODEL') || 'qwen3.5:9b',
+    categories: categoryExamples,
     timeoutMs: 120_000, // 2 minutes
     retries: 2,
     temperature: 0,
