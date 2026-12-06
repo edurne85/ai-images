@@ -2,16 +2,20 @@ import { type CategoryDefinition } from './categories';
 
 const SCORING_SCALE = `
 Scoring scale (use the whole range):
-  0.00-0.15  no evidence
-  0.16-0.50  possible / ambiguous
-  0.51-0.79  likely
-  0.80-1.00  clear and unmistakable`.trim();
+  0.00-0.00  absolutely no evidence of any kind
+  0.01-0.15  no substantial evidence, minor inconsistent hints at most
+  0.16-0.30  some vague and limited evidence: possible but unlikely
+  0.31-0.55  ambiguous: some evidence, but not conclusive
+  0.56-0.84  likely: substantial evidence, still some room for error
+  0.85-0.95  very likely: solid and substantial evidence, with little room for error
+  0.96-1.00  extreme confidence, reliable enough to make mission-critical decisions`.trim();
 
 function buildUserPrompt(categories: CategoryDefinition[]): string {
     const list = categories
         .map((c, i) => {
             const desc = c.description?.trim();
-            return `${i + 1}. "${c.name}"${desc ? ` — ${desc}` : ''}`;
+            const evidence = c.evidence ? ` Evidence: ${c.evidence.trim()}` : '';
+            return `${i + 1}. "${c.name}"${desc ? ` — ${desc}${evidence}` : ''}`;
         })
         .join('\n');
 
