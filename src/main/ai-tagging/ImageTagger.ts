@@ -1,5 +1,5 @@
 import { type CategoryDefinition, normaliseCategories } from './categories';
-import { processImage } from './imageScan';
+import { processImage } from './classifyImage';
 import { buildUserPrompt } from './prompt';
 import { ClassifyResult, fillOptions, type ClassifyOptions, type FilledOptions } from './types';
 
@@ -8,7 +8,7 @@ type ImageTaggerBuilder = {
     options: ClassifyOptions;
 };
 /**
- * Wrapper around the core `processImage` method. 
+ * Wrapper around the core `processImage` method.
  * Avoids repeating book-keeping tasks more than necessary.
  * At initialization, categories are normalized and the prompt is built.
  * This is also done when updating the categories.
@@ -52,4 +52,4 @@ class ImageTagger {
     }
 }
 
-export { ImageTagger, type ImageTaggerBuilder }
+export { ImageTagger, type ImageTaggerBuilder };
