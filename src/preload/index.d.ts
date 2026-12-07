@@ -1,5 +1,6 @@
 import { ElectronAPI } from '@electron-toolkit/preload';
 import * as $schema from '../schema';
+import { type ClassifyResult } from '../schema/ai-tagging';
 import { type AnyMediaMetadata } from '../schema/metadata';
 
 type Api = {
@@ -21,6 +22,9 @@ type Api = {
         getAllSources(): Record<string, string[]>;
         getSourcePath(sourceId: number): string;
         getSourceMetadata(sourceId: number): AnyMediaMetadata;
+    };
+    aiTagging: {
+        tagImage(sourceId: number): ClassifyResult;
     };
 };
 

@@ -3,16 +3,22 @@ import { RecordBase, type Serializable, type RecordBaseBuilder } from './base';
 type TagsRawBuilder = RecordBaseBuilder & {
     id: number;
     tag: string;
+    description: string;
+    evidence: string;
 };
 
 class TagsRecord extends RecordBase implements Serializable<TagsRawBuilder> {
     #id: number;
     #tag: string;
+    #description: string;
+    #evidence: string;
 
-    constructor({ id, tag, ...rest }: TagsRawBuilder) {
+    constructor({ id, tag, description, evidence, ...rest }: TagsRawBuilder) {
         super(rest);
         this.#id = id;
         this.#tag = tag;
+        this.#description = description;
+        this.#evidence = evidence;
     }
 
     get id(): number {
@@ -28,6 +34,24 @@ class TagsRecord extends RecordBase implements Serializable<TagsRawBuilder> {
         this.action = 'update';
     }
 
+    get description(): string {
+        return this.#description;
+    }
+
+    set description(value: string) {
+        this.#description = value;
+        this.action = 'update';
+    }
+
+    get evidence(): string {
+        return this.#evidence;
+    }
+
+    set evidence(value: string) {
+        this.#evidence = value;
+        this.action = 'update';
+    }
+
     get $key(): number {
         return this.#id;
     }
@@ -37,6 +61,8 @@ class TagsRecord extends RecordBase implements Serializable<TagsRawBuilder> {
             ...super.$serialized,
             id: this.#id,
             tag: this.#tag,
+            description: this.#description,
+            evidence: this.#evidence,
         };
     }
 }

@@ -3,6 +3,7 @@ import { electronAPI } from '@electron-toolkit/preload';
 import { type Api } from './index.d';
 import * as $schema from '../schema';
 import { type AnyMediaMetadata } from '../schema/metadata';
+import { ClassifyResult } from '../schema/ai-tagging';
 
 // Custom APIs for renderer
 const api: Api = {
@@ -72,6 +73,11 @@ const api: Api = {
 
         getSourceMetadata(sourceId: number): AnyMediaMetadata {
             return ipcRenderer.sendSync('fs:get:sourceMetadata', sourceId);
+        },
+    },
+    aiTagging: {
+        tagImage(sourceId: number): ClassifyResult {
+            return ipcRenderer.sendSync('aiTagging::tagImage', sourceId);
         },
     },
 };

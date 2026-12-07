@@ -1,3 +1,8 @@
+import {
+    type CategoryDefinition,
+    type CategoryEntry,
+    type CategoryScores,
+} from '../../schema/ai-tagging/types';
 import { ScanError } from './types';
 
 /**
@@ -40,19 +45,6 @@ for (const category of categoryExamples) {
     category.evidence = category.evidence.replace(/\s+/g, ' ').trim();
 }
 
-interface CategoryDefinition {
-    /** Display/key name for the category. */
-    name: string;
-    /** What counts as this category. Free text, injected into the prompt. */
-    description: string;
-    /** Key elements to check for when assessing an image for this category. */
-    evidence: string;
-}
-
-type CategoryEntry = Omit<CategoryDefinition, 'name'>;
-
-/** One confidence score per category name. */
-type CategoryScores = Record<string, number>;
 function normaliseCategories(input?: CategoryDefinition[]): CategoryDefinition[] {
     if (input === undefined) {
         return [...categoryExamples];
