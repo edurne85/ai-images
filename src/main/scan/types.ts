@@ -30,9 +30,10 @@ interface ClassifyOptions {
     onDebug?: (msg: string, err?: unknown) => void;
 }
 
-type FilledOptions = Required<Omit<ClassifyOptions, 'signal'>>;
+type RequiredOptions = Required<Omit<ClassifyOptions, 'signal'>>;
+type FilledOptions = ClassifyOptions & RequiredOptions;
 
-const defaultOptions: FilledOptions = {
+const defaultOptions: RequiredOptions = {
     baseUrl: env('OLLAMA_URL') || 'http://localhost:11434',
     model: env('SCAN_MODEL') || 'qwen3-vl:8b',
     categories: categoryExamples,
@@ -44,10 +45,10 @@ const defaultOptions: FilledOptions = {
     maxBytes: 25 * 1024 * 1024, // 25 MiB
     structured: true,
     includeRaw: false,
-    onDebug: () => {},
+    onDebug: () => undefined,
 };
 
-function fillOptions(options: ClassifyOptions): FilledOptions {
+function fillOptions(options: ClassifyOptions): RequiredOptions {
     return { ...defaultOptions, ...options };
 }
 
@@ -83,6 +84,7 @@ class ScanError extends Error {
 
 export {
     type ClassifyOptions,
+    type FilledOptions,
     defaultOptions,
     fillOptions,
     type ClassifyResult,

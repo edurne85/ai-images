@@ -1,7 +1,13 @@
 import path from 'node:path';
 
 import { type CategoryDefinition, normaliseCategories } from './categories';
-import { type ClassifyOptions, type ClassifyResult, fillOptions, ScanError } from './types';
+import {
+    type ClassifyOptions,
+    type ClassifyResult,
+    FilledOptions,
+    fillOptions,
+    ScanError,
+} from './types';
 import { buildSchema, buildUserPrompt, SYSTEM_PROMPT } from './prompt';
 import { encodeImage } from './encodeImage';
 import { parseScores } from './parseScores';
@@ -11,29 +17,30 @@ import { sleep, backoff, safeText } from './helpers';
 /** Remembers whether this server accepts a full JSON schema for `format`. */
 let schemaSupported: boolean | null = null;
 
-/**
- * Score one image against a set of categories.
- *
- * @param imagePath  Absolute or relative path to the image file.
- * @param categories Category definitions. Defaults to {@link DEFAULT_CATEGORIES}.
- * @param options    Runtime options (model, baseUrl, timeout, ...).
- * @returns A map of category name → confidence in [0, 1]. Every requested category
- *          is present; unknown or unparsable entries fall back to 0.
- *
- * @throws ScanError for I/O, transport, or parse failures (see `.code`).
- */
-async function classifyImage(
-    imagePath: string,
-    categories?: CategoryDefinition[],
-    options: ClassifyOptions = {}
-): Promise<ClassifyResult> {
-    const onDebug = options.onDebug ?? (() => undefined);
-    const defs = normaliseCategories(categories);
-    const filledOptions = fillOptions(options);
-
-    const baseUrl = filledOptions.baseUrl.replace(/\/+$/, '');
-    const { model, timeoutMs, retries, temperature, numCtx, resizeLongEdge, maxBytes, structured } =
-        filledOptions;
+type ProcessImageArgs = {
+    userPrompt: string;
+    imagePath: string;
+    options: FilledOptions;
+    categories: CategoryDefinition[];
+};
+async function processImage({
+    imagePath,
+    userPrompt,
+    options,
+    categories,
+}: ProcessImageArgs): Promise<ClassifyResult> {
+    const {
+        baseUrl,
+        model,
+        timeoutMs,
+        retries,
+        temperature,
+        numCtx,
+        resizeLongEdge,
+        maxBytes,
+        structured,
+        onDebug,
+    } = options;
 
     const { base64, bytes, resized } = await encodeImage(
         imagePath,
@@ -43,7 +50,6 @@ async function classifyImage(
     );
     onDebug(`Encoded ${path.basename(imagePath)}: ${bytes} bytes (resized=${resized})`);
 
-    const userPrompt = buildUserPrompt(defs);
     const messages = [
         { role: 'system', content: SYSTEM_PROMPT },
         { role: 'user', content: userPrompt, images: [base64] },
@@ -65,7 +71,7 @@ async function classifyImage(
             messages,
             options: optionsBlock,
         };
-        if (useSchema) body.format = buildSchema(defs);
+        if (useSchema) body.format = buildSchema(categories);
 
         let response: Response;
         try {
@@ -137,7 +143,7 @@ async function classifyImage(
 
         const payload = await response.json().catch(() => null);
         const content: string = payload?.message?.content ?? '';
-        const scores = parseScores(content, defs);
+        const scores = parseScores(content, categories);
 
         if (options.includeRaw) return { ...scores, _raw: content } as ClassifyResult;
         return scores as ClassifyResult;
@@ -146,4 +152,34 @@ async function classifyImage(
     throw lastError ?? new ScanError('parse_error', 'Classification failed after retries.');
 }
 
-export { classifyImage };
+/**
+ * Score one image against a set of categories.
+ *
+ * @param imagePath  Absolute or relative path to the image file.
+ * @param categories Category definitions. Defaults to {@link DEFAULT_CATEGORIES}.
+ * @param options    Runtime options (model, baseUrl, timeout, ...).
+ * @returns A map of category name → confidence in [0, 1]. Every requested category
+ *          is present; unknown or unparsable entries fall back to 0.
+ *
+ * @throws ScanError for I/O, transport, or parse failures (see `.code`).
+ */
+async function classifyImage(
+    imagePath: string,
+    categories?: CategoryDefinition[],
+    options: ClassifyOptions = {}
+): Promise<ClassifyResult> {
+    const defs = normaliseCategories(categories);
+    const filledOptions = fillOptions(options);
+    const userPrompt = buildUserPrompt(defs);
+
+    filledOptions.baseUrl = filledOptions.baseUrl.replace(/\/+$/, '');
+
+    return processImage({
+        imagePath,
+        userPrompt,
+        options: filledOptions,
+        categories: defs,
+    });
+}
+
+export { classifyImage, processImage };
