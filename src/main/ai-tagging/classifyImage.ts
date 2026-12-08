@@ -17,6 +17,11 @@ import { sleep, backoff, safeText } from './helpers';
 /** Remembers whether this server accepts a full JSON schema for `format`. */
 let schemaSupported: boolean | null = null;
 
+function msToMin(ms: number): string {
+    const minutes = Math.floor(ms / 60_000);
+    return `${minutes}m`;
+}
+
 type ProcessImageArgs = {
     userPrompt: string;
     imagePath: string;
@@ -54,23 +59,25 @@ async function processImage({
         { role: 'system', content: SYSTEM_PROMPT },
         { role: 'user', content: userPrompt, images: [base64] },
     ];
-    const optionsBlock = { temperature, top_p: 0.9, num_ctx: numCtx, num_predict: 200 };
+    const optionsBlock = { temperature, top_p: 0.9, num_ctx: numCtx, num_predict: -1 };
 
     let useSchema = structured && schemaSupported !== false;
     let lastError: ScanError | null = null;
+
+    const body: Record<string, unknown> = {
+        model,
+        stream: false,
+        think: false,
+        messages,
+        options: optionsBlock,
+        keep_alive: msToMin(timeoutMs * 5),
+    };
 
     for (let attempt = 0; attempt <= retries; attempt++) {
         if (options.signal?.aborted) {
             throw new ScanError('aborted', 'Aborted before request.', options.signal.reason);
         }
 
-        const body: Record<string, unknown> = {
-            model,
-            stream: false,
-            think: false,
-            messages,
-            options: optionsBlock,
-        };
         if (useSchema) body.format = buildSchema(categories);
 
         let response: Response;
