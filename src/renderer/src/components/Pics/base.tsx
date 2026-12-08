@@ -62,6 +62,7 @@ type BasePicViewerProps = {
     childrenBlockHeight?: number;
     src: string;
     meta: AnyMediaMetadata;
+    extraMeta?: React.ReactNode | undefined;
     alt?: string;
 };
 
@@ -71,20 +72,24 @@ function BasePicViewer({
     meta,
     alt,
     childrenBlockHeight = defaultChildrenBlockHeight,
+    extraMeta,
 }: BasePicViewerProps): React.JSX.Element {
     return (
         <PicViewerContainer $hasChildren={!!children} $childrenBlockHeight={childrenBlockHeight}>
             <div className="mainRow">
                 <Media src={src} alt={alt ?? src} />
-                <dl className="metaData">
-                    <dt>File size</dt>
-                    <dd>{fileSizeMixed(meta.size)}</dd>
-                    <dt>File type</dt>
-                    <dd>{meta.type}</dd>
-                    <dt>Dimensions</dt>
-                    <dd>{imageSizeMixed(meta)}</dd>
-                    {/* TODO: optional fields */}
-                </dl>
+                <div className="metaData">
+                    <dl className="metaData">
+                        <dt>File size</dt>
+                        <dd>{fileSizeMixed(meta.size)}</dd>
+                        <dt>File type</dt>
+                        <dd>{meta.type}</dd>
+                        <dt>Dimensions</dt>
+                        <dd>{imageSizeMixed(meta)}</dd>
+                        {/* TODO: optional fields */}
+                    </dl>
+                    { extraMeta && extraMeta }
+                </div>
             </div>
             <div className="childrenRow">{children}</div>
         </PicViewerContainer>
