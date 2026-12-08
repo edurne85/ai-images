@@ -60,6 +60,10 @@ type ScanErrorCode =
     | 'http_error'
     | 'parse_error';
 
+type ScanErrorBase = Error & {
+    readonly code: ScanErrorCode;
+};
+
 export {
     type CategoryDefinition,
     type CategoryEntry,
@@ -69,4 +73,5 @@ export {
     type FilledOptions,
     type ClassifyResult,
     type ScanErrorCode,
+    type ScanErrorBase,
 };
