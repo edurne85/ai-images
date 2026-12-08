@@ -47,4 +47,5 @@ export {
     type TagsData,
     type TagsByTagData,
     type TagRecordEntry,
+    getTagRecord,
 } from './Tags';
