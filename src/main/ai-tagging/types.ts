@@ -10,6 +10,15 @@ import { env } from './helpers';
 
 const defaultOptions: RequiredOptions = {
     baseUrl: env('OLLAMA_URL') || 'http://localhost:11434',
+    /** Tested / viable / plausible models so far:
+     *  Test hardware: RTX 5070 (12 GiB VRAM, PCIe 3.0 x16), 9900K, 64 GiB RAM (DDR4)
+     *   - qwen2.5vl:latest / qwen2.5vl:7b: works, slowish
+     *   - qwen3-vl:latest / qwen3-vl:8b : best so far
+     *   ? qwen4:latest / qwen4:35b-a3b: big model, may take a very long time
+     *   ? qwen3.8:latest / qwen3.8:27b: plausible, not tested, quite big
+     *   ? qwen3.6:latest / qwen3.6:35b: plausible, not tested, quite big
+     *   ? qwen3.5:latest / qwen3.5:9b: plausible, not tested
+     */
     model: env('SCAN_MODEL') || 'qwen3-vl:8b',
     categories: categoryExamples,
     timeoutMs: 120_000, // 2 minutes
