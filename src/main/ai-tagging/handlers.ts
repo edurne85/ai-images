@@ -35,7 +35,11 @@ function registerAiTaggingHandlers({ config, dataLink }: ApiHandlersArgs): void 
             'ai-tagging:tagImage',
             async (event: IpcMainEvent, sourceId: number): Promise<void> => {
                 const path = await computeSourcePath(config, dataLink!.files.getEntry(sourceId)!);
-                event.returnValue = await getTagger({}, dataLink).tag(path);
+                const result = await getTagger({}, dataLink).tag(path)
+                if(config.debug) {
+                    console.debug('ai-tagging:tagImage result:', result);
+                }
+                event.returnValue = result;
             }
         );
     }
