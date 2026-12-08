@@ -77,7 +77,7 @@ const api: Api = {
     },
     aiTagging: {
         tagImage(sourceId: number): ClassifyResult {
-            return ipcRenderer.sendSync('aiTagging::tagImage', sourceId);
+            return ipcRenderer.sendSync('ai-tagging:tagImage', sourceId);
         },
     },
 };
