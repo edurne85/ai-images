@@ -59,6 +59,9 @@ a:hover {
     margin: 0;
     font-weight: normal;
 }
+b, strong {
+    font-weight: bolder;
+}
 
 body {
     color: var(--color-text);
