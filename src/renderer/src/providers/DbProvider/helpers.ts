@@ -74,9 +74,14 @@ class SwapsTableEntries extends DbTableEntries<$schema.SwapsRawBuilder, $schema.
 }
 
 class TagsTableEntries extends DbTableEntries<$schema.TagsRawBuilder, $schema.TagsRecord> {
-    #cacheReplacer: Replacer<$schema.TagsRecord> = objectReplacer<$schema.TagsRecord, number>(
-        $schema.Tags
-    );
+    #cacheReplacer: Replacer<$schema.TagsRecord> = function (newCache: Record<number, $schema.TagsRecord>) {
+        $schema.clearRecords($schema.Tags);
+        $schema.clearRecords($schema.TagsByTag);
+        for (const key of Object.keys(newCache)) {
+            const entry = newCache[key];
+            $schema.Tags[key] = $schema.TagsByTag[entry.tag] = entry;
+        }
+    }
     get cacheReplacer(): Replacer<$schema.TagsRecord> {
         return this.#cacheReplacer;
     }
